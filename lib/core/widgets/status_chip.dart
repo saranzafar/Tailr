@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tailr/l10n/gen/app_localizations.dart';
 import '../order_status.dart';
 
 class StatusChip extends StatelessWidget {
@@ -6,8 +7,17 @@ class StatusChip extends StatelessWidget {
   final OrderStatus status;
 
   static String label(BuildContext context, OrderStatus s) {
-    // Temporary label using s.name - will be replaced with l10n in Task 3
-    return s.name[0].toUpperCase() + s.name.substring(1);
+    final l10n = AppLocalizations.of(context);
+    return switch (s) {
+      OrderStatus.received => l10n.statusReceived,
+      OrderStatus.cutting => l10n.statusCutting,
+      OrderStatus.stitching => l10n.statusStitching,
+      OrderStatus.trial => l10n.statusTrial,
+      OrderStatus.ironing => l10n.statusIroning,
+      OrderStatus.ready => l10n.statusReady,
+      OrderStatus.delivered => l10n.statusDelivered,
+      OrderStatus.cancelled => l10n.statusCancelled,
+    };
   }
 
   @override
