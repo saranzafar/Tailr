@@ -28,8 +28,10 @@ An offline-first digital notebook for tailors (Pakistan / South Asia focus). Fas
 - Drift for SQLite with reactive queries
 - Riverpod for state; go_router for navigation
 - flutter_local_notifications for delivery reminders
-- Fonts: warm display face (e.g. Fraunces) + Inter/Noto Sans body + Noto Nastaliq Urdu for Urdu
-- Icons: Phosphor (or Lucide) icon set, always paired with text labels
+- Fonts: warm display face (e.g. Fraunces) + Inter/Noto Sans body + Noto Nastaliq Urdu for Urdu — all bundled as assets (no runtime font fetching; offline-first)
+- Icons: Lucide (`lucide_icons_flutter`, actively maintained as of 2026) — always paired with text labels
+
+Researched versions (July 2026): drift 2.34, flutter_riverpod 3.3.x, go_router 17.3, flutter_local_notifications 22.x (requires core library desugaring + Android 14 exact-alarm permission handling), lucide_icons_flutter 3.1.x.
 
 ## Visual design
 
