@@ -43,7 +43,8 @@ class CustomerRepository {
   }
 
   Future<void> update(String id, {required String name, required String phone,
-      String? whatsapp, String? email, String? address, String? notes}) =>
+      required String? whatsapp, required String? email,
+      required String? address, required String? notes}) =>
       (db.update(db.customers)..where((c) => c.id.equals(id))).write(
         CustomersCompanion(
           name: Value(name), phone: Value(phone), whatsapp: Value(whatsapp),

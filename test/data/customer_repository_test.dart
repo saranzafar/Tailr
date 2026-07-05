@@ -28,14 +28,21 @@ void main() {
   });
 
   test('update bumps updatedAt and resets syncStatus', () async {
-    final id = await repo.create(name: 'A', phone: '1');
+    final id = await repo.create(name: 'A', phone: '1', email: 'a@example.com');
     final before = (await repo.watchById(id).first)!;
     await Future<void>.delayed(const Duration(milliseconds: 1100));
-    await repo.update(id, name: 'B', phone: '1');
+    await repo.update(id,
+        name: 'B',
+        phone: '1',
+        whatsapp: before.whatsapp,
+        email: before.email,
+        address: before.address,
+        notes: before.notes);
     final after = (await repo.watchById(id).first)!;
     expect(after.name, 'B');
     expect(after.updatedAt.isAfter(before.updatedAt), isTrue);
     expect(after.syncStatus, 'local');
+    expect(after.email, 'a@example.com');
   });
 
   test('preferences', () async {
