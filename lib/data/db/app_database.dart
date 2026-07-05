@@ -15,7 +15,12 @@ part 'app_database.g.dart';
   CustomerPreferences,
 ])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase(super.e);
+  // `closeStreamsSynchronously: true` makes drift stop query streams the
+  // moment their last listener detaches (e.g. when a widget test's
+  // ProviderScope is torn down and `db.close()` runs) instead of waiting one
+  // event-loop turn — avoiding "A Timer is still pending" test failures.
+  AppDatabase(QueryExecutor e)
+      : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   factory AppDatabase.open() => AppDatabase(driftDatabase(name: 'tailr'));
 
