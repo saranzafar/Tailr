@@ -30,7 +30,7 @@ enum OrderStatus {
   IconData get icon => switch (this) {
         received => LucideIcons.inbox,
         cutting => LucideIcons.scissors,
-        stitching => LucideIcons.pencilRuler,
+        stitching => LucideIcons.spool,
         trial => LucideIcons.shirt,
         ironing => LucideIcons.flame,
         ready => LucideIcons.circleCheck,
